@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>JSON ⇄ TOON Converter</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Optional: Custom font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow">
+    <div class="max-w-5xl mx-auto px-6 py-4">
+      <h1 class="text-3xl font-extrabold text-blue-600">JSON ⇄ TOON Converter</h1>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 py-10">
+
+    <!-- Controls -->
+    <div class="bg-white p-6 rounded-xl shadow mb-8">
+      <h2 class="text-xl font-semibold mb-4">Conversion Settings</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div>
+          <label class="font-medium block mb-1">Input format:</label>
+          <select id="mode" class="w-full p-3 border rounded-lg bg-gray-50">
+            <option value="json-to-toon">JSON → TOON</option>
+            <option value="toon-to-json">TOON → JSON</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="font-medium block mb-1">Conversion mode:</label>
+          <select id="convertMode" class="w-full p-3 border rounded-lg bg-gray-50">
+            <option value="api">Use Backend API</option>
+            <option value="client">Client-side (fast)</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Input / Output Panels -->
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Input box -->
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-semibold text-lg mb-2">Input</h3>
+        <textarea
+          id="inputArea"
+          placeholder="Paste JSON or TOON here..."
+          class="w-full h-72 p-4 border rounded-lg bg-gray-50 focus:ring-2 focus:ring-blue-400"
+        ></textarea>
+
+        <div class="flex items-center gap-3 mt-3">
+
+  <!-- Hidden real file input -->
+  <input 
+    type="file" 
+    id="fileInput" 
+    class="hidden"
+  />
+
+  <!-- Custom Choose File button -->
+  <label 
+    for="fileInput" 
+    class="px-4 py-2 bg-gray-200 rounded-lg cursor-pointer hover:bg-gray-300"
+  >
+    Choose File
+  </label>
+
+  <!-- File name display -->
+  <span id="fileName" class="text-gray-600 text-sm">No file chosen</span>
+
+  <!-- Load & Clear buttons -->
+  <button id="loadFile" class="bg-blue-600 text-white px-4 py-2 rounded-lg">
+    Load File
+  </button>
+
+  <button id="clearInput" class="bg-gray-300 px-4 py-2 rounded-lg">
+    Clear
+  </button>
+
+</div>
+      </div>
+
+      <!-- Output box -->
+      <div class="bg-white p-6 rounded-xl shadow">
+        <h3 class="font-semibold text-lg mb-2">Output</h3>
+        <textarea
+          id="outputArea"
+          readonly
+          placeholder="Result will appear here..."
+          class="w-full h-72 p-4 border rounded-lg bg-gray-50"
+        ></textarea>
+
+        <div class="flex gap-3 mt-4">
+          <button id="convertBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg">Convert</button>
+          <button id="downloadBtn" class="bg-gray-300 px-4 py-2 rounded-lg">Download Output</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Example section -->
+    <section class="mt-12 bg-white p-6 rounded-xl shadow">
+      <h4 class="text-xl font-semibold mb-4">Example JSON</h4>
+
+      <pre id="exampleJson" class="bg-gray-900 text-green-300 p-4 rounded-lg overflow-auto">
+{
+  "users": [
+    { "id": 1, "name": "Alice", "role": "admin" },
+    { "id": 2, "name": "Bob", "role": "user" }
+  ]
+}
+      </pre>
+
+      <button id="loadExample" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg">
+        Load Example JSON
+      </button> 
+    </section>
+
+    <footer class="text-center mt-12 text-gray-500">
+      Built By <a href="http://sambitpatra.tech/">Sambit</a>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
